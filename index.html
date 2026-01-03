@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+<ul id="list"></ul>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+let students = Array.from({length:30}, (_,i)=>"Student "+(i+1));
+let page = 0;
+
+function render() {
+  list.innerHTML = "";
+  students.slice(page*10, page*10+10).forEach(s => {
+    list.innerHTML += "<li>"+s+"</li>";
+  });
+}
+
+function next() { if(page < 2) page++; render(); }
+function prev() { if(page > 0) page--; render(); }
+
+render();
+</script>
+</body>
+</html>
+
